@@ -1,0 +1,31 @@
+# Files stow should NOT symlink into $HOME.
+# Each line is a Perl regex anchored at the package root unless it starts with ^/.
+# When this file exists, stow does NOT apply its built-in defaults — they're repeated here.
+
+# GNU stow built-in defaults (must be present since this file overrides them)
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+\.gitattributes
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Repo-management additions specific to this dotfiles repo
+^/Brewfile$
+^/bootstrap\.sh$
+^/\.pre-commit-config\.yaml$
+^/\.stowrc$
+^/\.stow-local-ignore$
+^/docs(/.*)?$
+^/\.claude(/.*)?$

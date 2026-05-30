@@ -1,0 +1,40 @@
+# Allowlist .gitignore — everything is ignored by default.
+# To track a new file or directory, add a "!" rule below.
+# Order matters: re-include parent directories before their contents.
+
+# Deny everything at the repo root
+/*
+
+# Re-include top-level files and dirs we want tracked
+!/.gitignore
+!/.pre-commit-config.yaml
+!/.stow-local-ignore
+!/.stowrc
+!/.zshenv
+!/.zshrc
+!/Brewfile
+!/LICENSE
+!/README.md
+!/bootstrap.sh
+!/.config/
+
+# Inside .config/, deny everything by default and opt in per-tool
+.config/*
+!.config/gh/
+!.config/gh-dash/
+!.config/git/
+!.config/nvim/
+!.config/starship.toml
+!.config/tmux/
+!.config/wezterm/
+
+# Per-tool exclusions inside opted-in dirs
+# gh stores oauth_token in hosts.yml after `gh auth login`
+.config/gh/hosts.yml
+# tmux plugins are installed at runtime by tpm (see bootstrap.sh)
+.config/tmux/plugins/
+
+# Never track macOS/editor anywhere
+.DS_Store
+*.swp
+*.swo
