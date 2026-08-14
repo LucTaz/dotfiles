@@ -35,8 +35,10 @@ config.colors = {
 	},
 }
 -- Font settings
-config.font = wezterm.font("JetBrains Mono", { weight = "Bold" })
-config.font_size = 12
+config.font = wezterm.font("Lilex Nerd Font", { weight = "Medium" })
+config.font_size = 11.5
+config.line_height = 1.1
+config.cell_width = 0.9
 
 -- Window sidze
 config.initial_cols = 140

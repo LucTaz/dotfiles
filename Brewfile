@@ -21,6 +21,19 @@ brew "go"
 brew "neovim"
 brew "tmux"
 
+# Neovim language servers and formatters.
+# Previously installed at runtime by mason.nvim; declared here instead so the
+# editor either works or fails loudly on a fresh machine.
+brew "gopls"                 # Go language server
+brew "goimports"             # Go imports, first formatter in the Go chain
+brew "golines"               # Go line wrapper, runs gofumpt underneath
+brew "gofumpt"               # stricter gofmt, used by golines and gopls
+brew "ruff"                  # Python linter/formatter + language server
+brew "ty"                    # Python type checker language server
+brew "lua-language-server"   # Lua language server, mostly for editing this config
+brew "stylua"                # Lua formatter
+brew "shfmt"                 # shell formatter
+
 # Symlink manager
 brew "stow"
 
@@ -42,5 +55,6 @@ cask "maccy"
 cask "unnaturalscrollwheels"
 
 # Fonts
+cask "font-lilex-nerd-font"          # terminal font set in .config/wezterm/wezterm.lua
 cask "font-jetbrains-mono-nerd-font"
 cask "font-inter"

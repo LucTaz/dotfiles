@@ -60,6 +60,7 @@ path=(
     $HOME/bin
     $HOME/.local/bin
     $GOPATH/bin
+    $(yarn global bin)
 )
 
 # Remove duplicate entries and non-existent directories
@@ -77,6 +78,7 @@ eval "$(direnv hook zsh)"
 # --------- Secrets
 [ -f "$HOME/.secrets" ] && source "$HOME/.secrets"
 
+
 # --------- Aliasses
 alias myip="curl -s ipinfo.io | jq -r '.ip'"
 alias ls="ls --color"
@@ -87,5 +89,5 @@ alias vim="nvim"
 alias vi="nvim"
 alias n="nvim"
 
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+# Thefuck
+eval $(thefuck --alias)
