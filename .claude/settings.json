@@ -1,0 +1,13 @@
+{
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "theme": "auto",
+  "verbose": false,
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "outputStyle": "Clear Layout"
+}
