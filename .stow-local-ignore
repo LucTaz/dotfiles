@@ -28,4 +28,4 @@ _darcs
 ^/\.stowrc$
 ^/\.stow-local-ignore$
 ^/docs(/.*)?$
-^/\.claude(/.*)?$
+^/\.claude/settings\.local\.json$

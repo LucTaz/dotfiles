@@ -22,6 +22,8 @@ brew bundle --file="$DOTFILES_DIR/Brewfile"
 
 # 2. Stow dotfiles into $HOME (target is set in .stowrc)
 echo "==> Linking dotfiles into \$HOME with stow"
+# These must be real folders: the apps also write history and caches in them
+mkdir -p "$HOME/.claude" "$HOME/.config/zed"
 stow --restow --verbose=1 .
 
 # 3. tmux plugin manager (XDG location)

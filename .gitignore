@@ -17,6 +17,13 @@
 !/README.md
 !/bootstrap.sh
 !/.config/
+!/.claude/
+
+# Inside .claude/, track only the config you write. Claude Code also keeps history there
+/.claude/*
+!/.claude/CLAUDE.md
+!/.claude/settings.json
+!/.claude/output-styles/
 
 # Inside .config/, deny everything by default and opt in per-tool
 .config/*
@@ -27,10 +34,18 @@
 !.config/starship.toml
 !.config/tmux/
 !.config/wezterm/
+!.config/zed/
 
 # Per-tool exclusions inside opted-in dirs
 # gh stores oauth_token in hosts.yml after `gh auth login`
 .config/gh/hosts.yml
+# Holds your name and email. Make it by hand on each computer
+.config/git/config
+# Zed also keeps its prompt database and themes here
+.config/zed/*
+!.config/zed/keymap.json
+!.config/zed/settings.json
+!.config/zed/tasks.json
 # tmux plugins are installed at runtime by tpm (see bootstrap.sh)
 .config/tmux/plugins/
 

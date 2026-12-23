@@ -1,0 +1,24 @@
+// Each task only calls `just`. The commands are in the workspace: see the agentic repo.
+[
+  // Zed runs this after it makes a git worktree.
+  // It does nothing for a repo that is not in a workspace folder.
+  {
+    "label": "workspace: set up worktree",
+    "command": "if [ -f \"$ZED_MAIN_GIT_WORKTREE/../repos.toml\" ]; then just --justfile \"$ZED_MAIN_GIT_WORKTREE/../justfile\" worktree setup \"$ZED_MAIN_GIT_WORKTREE\" \"$ZED_WORKTREE_ROOT\"; fi",
+    "hooks": ["create_worktree"],
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+
+  // The docker stack of the task, if the workspace has stack commands.
+  { "label": "stack: start", "command": "just stack start", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "stack: status", "command": "just stack status", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "stack: stop", "command": "just stack stop", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "stack: expose", "command": "just stack expose", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "stack: unexpose", "command": "just stack unexpose", "cwd": "$ZED_WORKTREE_ROOT" },
+
+  // Run these after you delete worktrees in Zed: it has no hook for that.
+  // `stack: prune` also deletes the databases of tasks without a worktree.
+  { "label": "task: prune", "command": "just task prune", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "stack: prune", "command": "just stack prune", "cwd": "$ZED_WORKTREE_ROOT" }
+]

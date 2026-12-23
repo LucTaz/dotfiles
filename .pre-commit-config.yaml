@@ -6,6 +6,8 @@ repos:
       - id: check-yaml
         args: ["--allow-multiple-documents"]
       - id: check-json
+        # Zed allows comments in its JSON files
+        exclude: ^\.config/zed/
       - id: check-added-large-files
         args: ["--maxkb=500"]
       - id: detect-private-key
