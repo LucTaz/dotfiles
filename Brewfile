@@ -2,6 +2,7 @@
 
 # Shell + prompt
 brew "zsh"
+brew "bash"          # bash 5 for scripts; macOS ships 3.2
 brew "starship"
 brew "eza"           # used by `ll`/`tree` aliases in .zshrc
 brew "direnv"
@@ -16,6 +17,7 @@ brew "fzf"
 # Language toolchains
 brew "uv"            # Python package/env manager
 brew "go"
+brew "just"          # command runner
 
 # Editor + multiplexer
 brew "neovim"
@@ -36,6 +38,8 @@ brew "lazydocker"
 brew "lazysql"
 
 # Terminal emulator
+cask "orbstack"      # runs Docker containers
+cask "zed"
 cask "wezterm"
 
 cask "maccy"
