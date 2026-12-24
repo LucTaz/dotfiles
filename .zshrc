@@ -87,6 +87,10 @@ alias vim="nvim"
 alias vi="nvim"
 alias n="nvim"
 
+# Give one command the GitHub token for private packages: npm-auth npm install
+# The space at the end lets zsh expand an alias after it
+alias npm-auth='NODE_AUTH_TOKEN="$(gh auth token)" '
+
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
