@@ -4,7 +4,7 @@
   // It does nothing for a repo that is not in a workspace folder.
   {
     "label": "workspace: set up worktree",
-    "command": "if [ -f \"$ZED_MAIN_GIT_WORKTREE/../repos.toml\" ]; then just --justfile \"$ZED_MAIN_GIT_WORKTREE/../justfile\" worktree setup \"$ZED_MAIN_GIT_WORKTREE\" \"$ZED_WORKTREE_ROOT\"; fi",
+    "command": "if [ -f \"$ZED_MAIN_GIT_WORKTREE/../../repos.toml\" ]; then just --justfile \"$ZED_MAIN_GIT_WORKTREE/../../justfile\" worktree setup \"$ZED_MAIN_GIT_WORKTREE\" \"$ZED_WORKTREE_ROOT\"; fi",
     "hooks": ["create_worktree"],
     "reveal": "no_focus",
     "hide": "on_success"
